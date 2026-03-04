@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* the css probably took longer than the actual api part of this, idk why i was so dedicated, i deleted like 150-200 lines of code here too */
+* {
+    box-sizing: border-box;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P';
+    background-color: #333;
+    height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    /* font */
+    font-family: 'Press Start 2P';
+}
+
+#app {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 90px 1fr;
+    height: 100vh;
+    width: 100vw;
+}
+
+.header-row {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    background-color: #333;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    padding-left: 60px;
+}
+
+.header-middle {
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    color: white;
+    font-size: 28px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    color: white;
+    font-size: 28px;
+}
+
+.search-input {
+    width: 350px;
+    padding: 15px 20px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 3px solid black;
+    outline: none;
+}
+
+.panel-left {
+    grid-column: 1;
+    grid-row: 2;
+    background-color: #d32f2f;
+    padding: 40px 60px;
+    color: white;
+}
+
+.panel-middle {
+    grid-column: 2;
+    grid-row: 2;
+    background-color: #3089da;
+    padding: 60px 30px;
+    color: black;
+    font-size: 24px;
+}
+
+.panel-right {
+    grid-column: 3;
+    grid-row: 2;
+    background-color: #d32f2f;
+    padding: 60px 40px;
+}
+
+#error-message {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: yellow;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    position: absolute;
+    top: 5px;
+    left: 200px;
+    z-index: 10;
+}
+
+.pokemon-name {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.pokemon-id {
+    font-size: 28px;
+    margin-bottom: 50px;
+}
+
+.pokemon-image-box {
+    position: relative;
+    z-index: 20;
+    width: 450px;
+    height: 310px;
+    background-color: #80ffea;
+    border: 4px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: 28px;
+    margin-left: 80px;
+    margin-bottom: 60px;
+}
+
+.pokemon-image-box img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.scaled-sprite {
+    transform: scale(4);
+}
+
+.audio-section {
+    display: flex;
+    align-items: center;
+    margin-left: 5px;
+}
+
+.cry-label {
+    font-size: 28px;
+    margin-right: 15px;
+}
+
+.move-row {
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+}
+
+.move-row label {
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.move-select {
+    padding: 12px;
+    font-size: 10px;
+    border-radius: 4px;
+    width: 250px;
+    border: 2px solid black;
+    margin-left: 30px;
+}
+
+.add-team-btn {
+    margin-top: 40px;
+    padding: 12px 24px;
+    font-size: 20px;
+    cursor: pointer;
+    background: white;
+    border: 3px solid black;
+    border-radius: 8px;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    margin-left: 30px;
+}
+
+.team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-left: 30px;
+}
+
+.team-member-slot {
+    width: 320px;
+    height: 90px;
+    background-color: white;
+    border: 4px solid black;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px;
+    transition: transform 0.1s;
+    position: relative;
+}
+
+.erasing-enabled .team-member-slot:not(.empty) {
+    cursor: pointer;
+}
+
+.erasing-enabled .team-member-slot:not(.empty):hover {
+    background-color: #ffcccc;
+}
+
+.erase-toggle-btn {
+    margin-top: -20px;
+    margin-left: 30px;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #ffaaaa;
+    border: 3px solid black;
+    border-radius: 8px;
+    color: black;
+}
+
+.erase-toggle-btn.active {
+    background: #ff5555;
+    color: white;
+}
+
+.team-sprite {
+    max-width: 80px;
+    max-height: 100%;
+    object-fit: contain;
+    transform: scale(1.5);
+    margin-right: 15px;
+}
+
+.team-slot-moves {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 8px;
+    color: black;
+    flex-grow: 1;
+}
+
+.team-slot-moves ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.team-slot-moves li {
+    padding: 2px 0;
+    text-align: left;
+}

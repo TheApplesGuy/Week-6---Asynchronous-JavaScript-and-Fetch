@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Team Builder</title>
+    <link rel="stylesheet" href="pokestyle.css">
+</head>
+
+<body>
+    <div id="app">
+        <div id="pixel-overlay"></div>
+        <div class="header-row">
+            <div class="header-left">
+                <input type="text" id="pokemon-input" placeholder="Name of pokemon" class="search-input">
+                <button id="search-btn" style="display: none;">Search</button>
+            </div>
+            <div class="header-middle">Moves</div>
+            <div class="header-right">Team</div>
+        </div>
+
+        <div class="panel-left">
+            <div id="error-message" style="display: none;"></div>
+
+            <div class="pokemon-name" id="pokemon-name-display-actual">Pokemon Name: MissingNo</div>
+            <div class="pokemon-id" id="pokemon-id-display">Pokemon ID: #</div>
+
+            <div class="pokemon-image-box">
+                <span id="pokemon-image-text" style="display: none;">Pokemon picture</span>
+                <img id="pokemon-image" src="Missingno_image.jpeg" alt="MissingNo"
+                    style="display: block; image-rendering: pixelated;">
+            </div>
+
+            <div class="audio-section">
+                <span class="cry-label">Cry:</span>
+                <audio id="pokemon-cry" controls></audio>
+            </div>
+        </div>
+
+        <div class="panel-middle">
+            <div class="move-row">
+                <label>Move 1:</label>
+                <select id="move-1" class="move-select"></select>
+            </div>
+            <div class="move-row">
+                <label>Move 2:</label>
+                <select id="move-2" class="move-select"></select>
+            </div>
+            <div class="move-row">
+                <label>Move 3:</label>
+                <select id="move-3" class="move-select"></select>
+            </div>
+            <div class="move-row">
+                <label>Move 4:</label>
+                <select id="move-4" class="move-select"></select>
+            </div>
+
+            <button id="add-to-team-btn" class="add-team-btn">Add to Team</button>
+        </div>
+        <div class="panel-right">
+            <button id="erase-toggle-btn" class="erase-toggle-btn">Erase Mode: OFF</button>
+
+            <div class="team-list" id="team-list">
+                <div class="team-member-slot empty" data-slot="0"></div>
+                <div class="team-member-slot empty" data-slot="1"></div>
+                <div class="team-member-slot empty" data-slot="2"></div>
+                <div class="team-member-slot empty" data-slot="3"></div>
+                <div class="team-member-slot empty" data-slot="4"></div>
+                <div class="team-member-slot empty" data-slot="5"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="pokeapi.js"></script>
+</body>
+
+</html>
